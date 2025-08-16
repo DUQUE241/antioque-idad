@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Día de la Antioqueñidad</title>
+    <style>
+        :root {
+            --verde-antioquia: #006B3F;
+            --blanco: #FFFFFF;
+            --cafe-tierra: #6B4226;
+            --dorado: #D4AF37;
+            --azul-profundo: #003366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0, 107, 63, 0.8), rgba(0, 107, 63, 0.8)), 
+                        url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cef50707-fedc-4f21-a07f-ea8156b590f5.png') center/cover no-repeat;
+            color: var(--blanco);
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: var(--verde-antioquia);
+            border-bottom: 2px solid var(--dorado);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            color: var(--cafe-tierra);
+            margin: 1rem 0;
+        }
+
+        .hero-banner {
+            width: 100%;
+            height: 300px;
+            background-color: var(--verde-antioquia);
+            color: var(--blanco);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            background-image: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/35f6d226-c772-4871-8b27-fa8f55482b0f.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--verde-antioquia);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: var(--blanco);
+            border: 4px solid var(--dorado);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::after {
+            right: -17px;
+        }
+
+        .right::after {
+            left: -17px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: var(--blanco);
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            background-color: var(--verde-antioquia);
+            color: var(--blanco);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .nav-container {
+            background-color: var(--verde-antioquia);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--dorado);
+            color: #333;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e6bb00;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin: 1rem 0;
+            background-color: #f1f1f1;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .game-container {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 1rem;
+        }
+
+        .game-title {
+            color: var(--cafe-tierra);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item::after {
+                left: 18px;
+            }
+
+            .left::after, .right::after {
+                left: 18px;
+            }
+
+            .right {
+                left: 0%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-container">
+        <nav>
+            <a href="#" class="logo">Día de la Antioqueñidad</a>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#historia">Historia</a></li>
+                <li><a href="#cultura">Cultura</a></li>
+                <li><a href="#simbolos">Símbolos</a></li>
+                <li><a href="#actividades">Actividades</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="hero-banner">
+        <div class="banner-content">
+            <h1>Día de la Antioqueñidad</h1>
+            <p>Celebrando nuestra identidad, cultura y tradiciones</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <section id="inicio">
+            <h2>Día de la Antioqueñidad</h2>
+            <p>El Día de la Antioqueñidad es una celebración que rinde homenaje a la rica cultura, historia y tradiciones del departamento de Antioquia, Colombia. Se conmemora cada 11 de agosto, recordando la independencia de Antioquia en 1813. Esta fecha es una oportunidad para que los antioqueños se reúnan y celebren su identidad cultural a través de diversas actividades y eventos.</p>
+            
+            <div class="grid-container">
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/986e1f45-071e-4734-887a-1a5e83e8d51b.png" alt="Grupo de personas celebrando el Día de la Antioqueñidad con trajes típicos y banderas" class="card-img">
+                    <div class="card-body">
+                        <h3>Nuestra Celebración</h3>
+                        <p>Una tradición que une a las familias y comunidades antioqueñas en torno a sus raíces culturales.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1e11e095-0190-41a4-bd44-f928718eb0b6.png" alt="Familia antioqueña compartiendo comida típica en mesa decorada con elementos tradicionales" class="card-img">
+                    <div class="card-body">
+                        <h3>Tradiciones Paisas</h3>
+                        <p>Costumbres que se transmiten de generación en generación, fortaleciendo nuestra identidad.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cd9a321d-e597-4ecb-be18-9a29ce6ce8cb.png" alt="Espectáculo de música y danza tradicional antioqueña en escenario al aire libre" class="card-img">
+                    <div class="card-body">
+                        <h3>Patrimonio Cultural</h3>
+                        <p>Manifestaciones artísticas, arquitectónicas y gastronómicas que nos representan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="historia">
+            <h2>Historia de Antioquia</h2>
+            <p>El 11 de agosto de 1813, Antioquia se proclamó independiente del dominio español, marcando un hito en la lucha por la libertad en Colombia. Este evento fue liderado por próceres como José María Córdoba y otros personajes importantes que jugaron un papel crucial en la historia de la región.</p>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>1813 - Independencia de Antioquia</h3>
+                        <p>Proclamación de la independencia del departamento, liberándose del dominio español.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>1816 - Reconquista Española</h3>
+                        <p>Breve período durante el cual los españoles retomaron el control de la región.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>1821 - Gran Colombia</h3>
+                        <p>Antioquia se incorpora como provincia a la recién formada República de Colombia.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>1856 - Creación del Estado Soberano</h3>
+                        <p>Antioquia obtiene su estatus como estado federal dentro de la Confederación Granadina.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>1886 - Departamento de Antioquia</h3>
+                        <p>Con la nueva constitución, se establece como departamento dentro de Colombia.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Próceres y Personajes Importantes</h3>
+            <div class="grid-container">
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/04da2d75-ff3f-4e37-9949-512eb5511ef5.png" alt="Retrato del General José María Córdoba, héroe de la independencia" class="card-img">
+                    <div class="card-body">
+                        <h4>José María Córdoba</h4>
+                        <p>Héroe de la independencia conocido como "El Héroe de Ayacucho".</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8e85da4d-d0d2-4d1d-ac66-2c558f485d99.png" alt="Pintura histórica de Juan del Corral, líder político antioqueño" class="card-img">
+                    <div class="card-body">
+                        <h4>Juan del Corral</h4>
+                        <p>Líder político que declaró la independencia absoluta de Antioquia.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/98a59e04-0923-40c8-9862-432b057ea028.png" alt="Grabado de Manuel Uribe Ángel, médico e historiador antioqueño" class="card-img">
+                    <div class="card-body">
+                        <h4>Manuel Uribe Ángel</h4>
+                        <p>Médico e historiador que documentó la cultura antioqueña.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cultura">
+            <h2>Cultura y Tradiciones</h2>
+            
+            <h3>Gastronomía Paisa</h3>
+            <div class="grid-container">
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/07b6a39b-1fff-462f-92e2-6d13d758ef8a.png" alt="Plato de bandeja paisa con todos sus componentes tradicionales" class="card-img">
+                    <div class="card-body">
+                        <h4>Bandeja Paisa</h4>
+                        <p>Plato emblemático con frijoles, arroz, carne, chicharrón, huevo y aguacate.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/09fdc3d0-44d6-46a9-a1f7-0767972d1f7a.png" alt="Pila de arepas antioqueñas recién hechas en fogón de leña" class="card-img">
+                    <div class="card-body">
+                        <h4>Arepa Antioqueña</h4>
+                        <p>Alimento básico de maíz, presente en todas las comidas.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="image copy.png" alt="Tazón de mazamorra con panela derritiéndose en la superficie" class="card-img">
+                    <div class="card-body">
+                        <h4>Mazamorra</h4>
+                        <p>Postre tradicional hecho con maíz y panela.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Música y Danza</h3>
+            <div class="grid-container">
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1aa091a6-4de4-4c65-873f-ec6ececc74c4.png" alt="Grupo de trovadores interpretando música tradicional en parque público" class="card-img">
+                    <div class="card-body">
+                        <h4>Trova Paisa</h4>
+                        <p>Poesía cantada que refleja el humor y sabiduría popular.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/49755d92-ee32-4b66-a6c5-1af9ffd8e5b0.png" alt="Pareja bailando bambuco en trajes típicos sobre escenario" class="card-img">
+                    <div class="card-body">
+                        <h4>Bambuco</h4>
+                        <p>Ritmo tradicional que combina música y danza.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0bbfe933-220b-4832-ba9c-00192faf0ea0.png" alt="Músicos interpretando pasillo con guitarra, tiple y bandola" class="card-img">
+                    <div class="card-body">
+                        <h4>Pasillo</h4>
+                        <p>Género musical que expresa sentimientos y emociones.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Vestimenta Tradicional</h3>
+            <div class="grid-container">
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c2f72072-e20b-4a50-9a7c-75fabf59c309.png" alt="Carriel paisa de cuero decorado con detalles tradicionales" class="card-img">
+                    <div class="card-body">
+                        <h4>Carriel</h4>
+                        <p>Mochila de cuero típica, símbolo del arriero antioqueño.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d1144225-f76c-4fbc-a897-ec1a31598396.png" alt="Sombrero aguadeño blanco con detalles en negro sobre fondo de campo" class="card-img">
+                    <div class="card-body">
+                        <h4>Sombrero Aguadeño</h4>
+                        <p>Sombrero de paja que identifica la cultura paisa.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b925a9d5-1fc0-4e91-af70-75323e23293b.png" alt="Poncho antioqueño rojo con detalles en negro sobre maniquí" class="card-img">
+                    <div class="card-body">
+                        <h4>Poncho Antioqueño</h4>
+                        <p>Prenda abrigada usada por campesinos y arrieros.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="simbolos">
+            <h2>Símbolos Antioqueños</h2>
+            
+            <div class="grid-container">
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/376b2d8e-67e1-47a7-80a7-c6e3d074b7ac.png" alt="Bandera de Antioquia con franjas verde y blanca ondeando al viento" class="card-img">
+                    <div class="card-body">
+                        <h3>Bandera de Antioquia</h3>
+                        <p>Compuesta por dos franjas horizontales: verde (superior) y blanco (inferior). El verde representa las montañas y la esperanza, el blanco simboliza la paz y pureza de sentimientos.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="image.png" alt="Escudo oficial del departamento de Antioquia con todos sus elementos heráldicos" class="card-img">
+                    <div class="card-body">
+                        <h3>Escudo de Antioquia</h3>
+                        <p>El escudo contiene elementos como una montaña, un sol naciente, un río y dos cornucopias que representan la riqueza natural y el progreso del departamento.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Himno de Antioquia</h3>
+            <p>El himno oficial del departamento, compuesto por Epifanio Mejía con música de Gonzalo Vidal.</p>
+            
+            
+            <h4>Letra del Himno:</h4>
+            <p><em>
+                "¡Oh, Libertad! que perfumas <br>
+                las montañas de mi tierra, <br>
+                deja que aspiren mis hijos <br>
+                tus olorosas esencias..."</em>
+            </p>
+            
+        </section>
+
+        <section id="valores">
+            <h2>Valores Antioqueños</h2>
+            
+            <div class="grid-container">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Pujanza</h3>
+                        <p>La fuerza y determinación característica de los antioqueños para alcanzar sus objetivos.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Trabajo Duro</h3>
+                        <p>La ética laboral que ha impulsado el desarrollo económico y social de la región.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Solidaridad</h3>
+                        <p>El apoyo mutuo y el sentido comunitario que fortalece los lazos sociales.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Familia y Tradición</h3>
+                        <p>El valor fundamental de la familia como núcleo de la sociedad y transmisora de tradiciones.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="actividades">
+            <h2>Actividades del Día</h2>
+            
+            <div class="grid-container">
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d219ff4f-9802-4554-ae1a-1ee832fb9dd5.png" alt="Desfile cívico por calles principales con banderas y trajes típicos" class="card-img">
+                    <div class="card-body">
+                        <h3>Desfiles Cívicos</h3>
+                        <p>Recorridos por las principales calles con banderas, trajes típicos y comparsas.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3dfefb61-28dc-4242-b542-c521bd6590cc.png" alt="Estudiantes en formación durante izada de bandera en colegio" class="card-img">
+                    <div class="card-body">
+                        <h3>Actos Culturales en Colegios</h3>
+                        <p>Izada de bandera, representaciones teatrales y muestras folclóricas.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8230ea30-9733-4f3a-a784-2e6e23f6e651.png" alt="Trovadores en escenario compitiendo en festival de trova" class="card-img">
+                    <div class="card-body">
+                        <h3>Concursos de Trova</h3>
+                        <p>Competencias de poesía improvisada que muestran el ingenio paisa.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b1e9d9f5-2c46-47b1-8773-0c70f3fdd98b.png" alt="Stand de muestra gastronómica con platos típicos antioqueños" class="card-img">
+                    <div class="card-body">
+                        <h3>Muestras Gastronómicas</h3>
+                        <p>Exhibición y degustación de la cocina tradicional antioqueña.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria">
+            <h2>Galería de Antioquia</h2>
+            
+            <div class="grid-container">
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9f884ba5-ac56-4147-a949-4de31272e34c.png" alt="Celebración popular en pueblo antioqueño con música y baile" class="card-img">
+                    <div class="card-body">
+                        <h3>Celebraciones Populares</h3>
+                        <p>Fotografías de festividades en diferentes municipios.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8ec11607-8f44-499e-9f66-5fa76b36582c.png" alt="Mujeres en trajes típicos preparando alimentos tradicionales" class="card-img">
+                    <div class="card-body">
+                        <h3>Tradiciones Cotidianas</h3>
+                        <p>Imágenes de oficios y costumbres típicas.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8df0843f-94e3-4309-a71e-6ec94ad0a305.png" alt="Vista panorámica de montañas y poblados antioqueños" class="card-img">
+                    <div class="card-body">
+                        <h3>Paisajes Antioqueños</h3>
+                        <p>Los hermosos escenarios naturales de la región.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a18cb8f8-db4f-4726-b625-64a0bdc9d8d8.png" alt="Edificio colonial en pueblo antioqueño con balcones floridos" class="card-img">
+                    <div class="card-body">
+                        <h3>Arquitectura Tradicional</h3>
+                        <p>Casas y edificios con estilo paisa colonial.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="juego">
+            <h2>Para Niños y Jóvenes</h2>
+            
+            
+            
+            <div class="game-container" style="margin-top: 2rem;">
+                <h3 class="game-title">Sopa de Letras Paisa</h3>
+                <p>Encuentra las siguientes palabras relacionadas con la cultura antioqueña:</p>
+                <pre style="font-family: monospace; line-height: 1; letter-spacing: 3px; text-align: center;">
+C A R R I E L P A I S A 
+B A M B U C O M Y R E P 
+A N T I O Q U I A M U L 
+N T I P L E X A S O C N 
+D E J E R A O N E R E O 
+E J A B L A N C O Q S L 
+J A T R O V A Q U I T O 
+A U N D R B A N D E L A 
+                </pre>
+                <p><strong>Palabras a buscar:</strong> CARRIEL, BAMBUCO, ANTIQUIA, BANDEJA, TROVA, PAISA, BLANCO</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2025 Celebración del Día de la Antioqueñidad</p>
+        <p>Contacto: info@diaantioquenidad.com | Tel: +57 4 123 4567</p>
+        <p>Medellín, Antioquia - Colombia</p>
+    </footer>
+
+    <script>
+        // Script para manejar la trivia
+        document.getElementById('check-answers').addEventListener('click', function() {
+            let score = 0;
+            
+            // Verificar respuesta 1
+            if(document.querySelector('input[name="q1"]:checked')) {
+                if(document.querySelector('input[name="q1"]:checked').value === 'b') {
+                    score++;
+                }
+            }
+            
+            // Verificar respuesta 2
+            if(document.querySelector('input[name="q2"]:checked')) {
+                if(document.querySelector('input[name="q2"]:checked').value === 'c') {
+                    score++;
+                }
+            }
+            
+            alert(`Obtuviste ${score} de 2 respuestas correctas!`);
+        });
+        
+
